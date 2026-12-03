@@ -88,38 +88,42 @@ facingRight = false
 [node name="DeathZone" type="Node2D" parent="." unique_id=389067667]
 
 [node name="Left" type="Area2D" parent="DeathZone" unique_id=581965215]
-position = Vector2(-2222, 4)
+position = Vector2(-1868, 4)
 collision_layer = 64
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone/Left" unique_id=1424694363]
+position = Vector2(-354, 0)
 shape = SubResource("RectangleShape2D_j5tfj")
 debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="Right" type="Area2D" parent="DeathZone" unique_id=551808009]
-position = Vector2(2222, 0)
+position = Vector2(1868, 0)
 collision_layer = 64
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone/Right" unique_id=1793532152]
+position = Vector2(354, 0)
 shape = SubResource("RectangleShape2D_j5tfj")
 debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="Top" type="Area2D" parent="DeathZone" unique_id=329809562]
-position = Vector2(0, -1169)
+position = Vector2(0, -962)
 collision_layer = 64
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone/Top" unique_id=2012956242]
+position = Vector2(0, -207)
 shape = SubResource("RectangleShape2D_dc0mv")
 debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="Bottom" type="Area2D" parent="DeathZone" unique_id=740227810]
-position = Vector2(0, 1169)
+position = Vector2(0, 962)
 collision_layer = 64
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone/Bottom" unique_id=1388296877]
+position = Vector2(0, 207)
 shape = SubResource("RectangleShape2D_dc0mv")
 debug_color = Color(1, 0, 0, 0.41960785)
 
