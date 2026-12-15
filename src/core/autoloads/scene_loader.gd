@@ -7,7 +7,7 @@ var loadingScreen: PackedScene = preload("res://src/core/scene_manager/loadingSc
 var loadedResource: PackedScene
 var scenePath: String
 var progress: Array = []
-var useSubThreads: bool = true
+var useSubThreads: bool = false
 
 func _ready() -> void:
 	set_process(false)
@@ -25,9 +25,10 @@ func _load_scene(_scenePath: String) -> void:
 	_start_load()
 
 func _start_load() -> void:
-	var state = ResourceLoader.load_threaded_request(scenePath, "", useSubThreads)
-	if state == OK:
-		set_process(true)
+	loadedResource = load(scenePath)
+	var instance = loadedResource.instantiate()
+	get_tree().current_scene._load_scene(instance)
+	load_finished.emit()
 
 func _process(_delta: float) -> void:
 	var loadStatus = ResourceLoader.load_threaded_get_status(scenePath, progress)
@@ -36,6 +37,7 @@ func _process(_delta: float) -> void:
 		ResourceLoader.THREAD_LOAD_INVALID_RESOURCE, ResourceLoader.THREAD_LOAD_FAILED:
 			set_process(false)
 		ResourceLoader.THREAD_LOAD_LOADED:
+			set_process(false)
 			loadedResource = ResourceLoader.load_threaded_get(scenePath)
 			var instance = loadedResource.instantiate()
 			get_tree().current_scene._load_scene(instance)
